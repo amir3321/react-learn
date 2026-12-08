@@ -6,9 +6,13 @@
             border-radius: var(--border-radius-2);
             display: grid;
             grid-template-columns: 1fr auto ;
-            gap:1rem;
+            gap:0.5rem;
             align-items: start;
-
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            transform: scale(1);
+            min-width: 0; /* جلوگیری از بیرون زدگی در گرید */
+            overflow-wrap: break-word; /* شکستن کلمات طولانی */
+            word-break: break-word;
 
       .remove-icon{
         opacity: 0;
@@ -19,6 +23,16 @@
         }
        
       }  
+      /* .list-item[data-dragging="true"] {
+          pointer-events: painted ; 
+          opacity: 0.5;
+        } */
+         /* {
+          transform: scale(1.02);
+          box-shadow: inset 0px 0px 1px rgba(0,0,0,0.5), -1px 0 15px 0 rgba(34, 33, 81, 0.01), 0px 15px 15px 0 rgba(34, 33, 81, 0.25)
+        }
+         */
+       
       /* &.active{
         border-color:var(--colore-primary)
       }   

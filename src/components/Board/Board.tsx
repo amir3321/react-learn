@@ -9,6 +9,7 @@ import  List  from '../List/List';
 // import { listsData } from '@/data/lists-data';
 // import  Button  from '../Button/Button';
 import { BoardContext } from '@/context/board-context';
+import { useSortable } from '@dnd-kit/react/sortable';
 // import { ActiveItemContext } from '@/context/active-item-context';
 // import { toast } from 'react-toastify';
 
@@ -27,7 +28,7 @@ export default function Board (): ReactNode {
  const {lists}= use(BoardContext);//useContext  to  use
 // const {activeListId,activeItemId,deactivate}=use(ActiveItemContext);
 
-
+console.log("board", lists)
 
 
 
@@ -81,12 +82,14 @@ export default function Board (): ReactNode {
           </IconButton>
         </div>
         </div>
-           <ul className={styles.lists}>
+           <ul  className={styles.lists}>
             {
               lists.map((list,listIndex)=>
                  (
+                  
+
             <li key={list.id}>
-              <List listIndex={listIndex} list={list}  />
+              <List key={list.id}  listIndex={listIndex} list={list}  />
             </li>
 
               ))

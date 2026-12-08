@@ -31,3 +31,7 @@ git push -u origin main
     npm i react-error-boundary  
     npm i --save react-toastify
     npm i immer use-immer
+    npm i @dnd-kit/react
+    npm i @dnd-kit/helpers
+    npm install -D babel-plugin-react-compiler@latest
+    npm install -D @rolldown/plugin-babel

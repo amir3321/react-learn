@@ -1,6 +1,6 @@
-import styles from '@/components/Modal/Modal.module.css';
+import styles from '@/Modals/Modal/Modal.module.css';
 import {  type ComponentProps, type MouseEvent, type ReactNode, type RefObject } from 'react';
-import IconButton from '../IconButton/IconButton';
+import IconButton from '../../components/IconButton/IconButton';
 import MingcuteCloseLine from '@/icons/MingcuteCloseLine';
 import clsx from 'clsx';
 

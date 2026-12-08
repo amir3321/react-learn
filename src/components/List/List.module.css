@@ -8,6 +8,8 @@
         padding-inline-end: 1rem;
         border-radius: var(--border-radius-2);
         inline-size: 20rem;
+       
+      
 
         .header {
                 display: flex;
@@ -22,5 +24,6 @@
                 display: grid;
                 gap: 0.5rem;
                 padding: 0.25rem 1rem 0.5rem;
+                  /* min-height:5rem;  */
         }
  }

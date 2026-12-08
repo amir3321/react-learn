@@ -5,8 +5,12 @@ import MingcuteMore1Line from "@/icons/MingcuteMore1Line";
 import IconButton from "../IconButton/IconButton";
 import ListItem from "../ListItem/ListItem";
 import MingcuteAddLine from "@/icons/MingcuteAddLine";
+import ListItemModal from "../../Modals/ListItemModal/ListItemModal";
+import {CollisionPriority, CollisionType} from '@dnd-kit/abstract';
+import clsx from "clsx";
+import { useDroppable } from "@dnd-kit/react";
+import { useSortable } from "@dnd-kit/react/sortable";
 
-import CreateListItemModal from "../CreateListItemModal/CreateListItemModal";
 type Props = {
   listIndex:number;
   list: ListType;
@@ -14,6 +18,31 @@ type Props = {
 };
 const List = function List({listIndex, list }: Props): ReactNode {
  
+ const {isDropTarget, ref} = useDroppable({
+    id:listIndex,
+    type:  'column',
+    accept: ['item'],
+    //data:
+   // collisionDetector:shapeIntersection
+     collisionPriority: CollisionPriority.Low,
+    
+  });
+// const pp = useSortable({
+//      id:'list.id',
+//      index:10,
+//     type: 'item',
+//     // collisionPriority: CollisionPriority.Low,
+//     accept: ['item','column'],
+//     //group:listIndex,
+//   });
+  const style = isDropTarget ? {background: '#00000030'} : undefined;
+// style={{
+//     minHeight: "150px",
+//     background: isDropTarget ? "rgba(0, 255, 0, 0.2)" : "rgba(0, 0, 0, 0.05)",
+//     border: "2px dashed #999",
+//   }}
+  
+
   const modalRef = useRef<HTMLDialogElement>(null);
 
   const handleCreateButtonClick = (): void => {
@@ -34,14 +63,16 @@ const List = function List({listIndex, list }: Props): ReactNode {
           </IconButton>
         </div>
       </div>
-      <ul className={styles.items}>
+     
+      <ul className={clsx(styles.items )}  ref={ref} style={style} key={listIndex} id={ list.id} >
         {list.items.map((item,itemIndex) => (
-          <li key={item.id}>
-            <ListItem listIndex={listIndex} itemIndex={itemIndex} item={item} />
-          </li>
+         
+            <ListItem key={item.id} listIndex={listIndex} itemIndex={itemIndex} item={item} listId={list.id}  />
+          
         ))}
       </ul>
-      <CreateListItemModal ref={modalRef} listIndex={listIndex} />
+     
+      <ListItemModal modalRef={modalRef} listIndex={listIndex} />
     </div>
   );
 };
